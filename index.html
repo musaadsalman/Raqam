@@ -893,7 +893,8 @@ mm.add('(max-width: 900px)',()=>{
 
 gsap.utils.toArray('.collage .ph').forEach((p,i)=>gsap.fromTo(p,{y:60+i*14,rotate:0},{y:-20-i*8,rotate:()=>p.style.getPropertyValue('--r'),ease:'none',scrollTrigger:{trigger:'.collage',start:'top bottom',end:'bottom top',scrub:true}}));
 gsap.utils.toArray('.polaroid').forEach((p,i)=>gsap.fromTo(p,{y:40,rotate:i?14:-16},{y:-30,rotate:i?6:-8,ease:'none',scrollTrigger:{trigger:'.compare',start:'top bottom',end:'bottom top',scrub:true}}));
-gsap.utils.toArray('.hash-deco').forEach((h,i)=>gsap.to(h,{rotate:i%2?-120:120,y:i%2?-80:80,ease:'none',scrollTrigger:{trigger:h.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
+/* زخرفة الأرشيف ثابتة: قسمها يتغير ارتفاعه مع الفلترة فلا تُربط بالتمرير */
+gsap.utils.toArray('.hash-deco').filter(h=>!h.closest('#archive')).forEach((h,i)=>gsap.to(h,{rotate:i%2?-120:120,y:i%2?-80:80,ease:'none',scrollTrigger:{trigger:h.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
 ScrollTrigger.batch('.card',{start:'top 92%',once:true,onEnter:b=>gsap.fromTo(b,{y:40},{y:0,duration:.8,ease:'power3.out',stagger:.06,clearProps:'transform'})});
 document.querySelectorAll('.stat [data-count]').forEach(n=>ScrollTrigger.create({trigger:n,start:'top 90%',once:true,onEnter:()=>countUp(n)}));
 ScrollTrigger.create({trigger:'#bars',start:'top 90%',once:true,onEnter:()=>gsap.fromTo('#bars .fill',{scaleX:.05},{scaleX:1,duration:1.4,ease:'expo.out',stagger:.12})});
