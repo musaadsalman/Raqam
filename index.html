@@ -792,6 +792,8 @@ document.querySelectorAll('.filters .chip').forEach(b=>b.addEventListener('click
   const f=b.dataset.f,shown=[];
   grid.querySelectorAll('.card').forEach(card=>{const ok=f==='all'||card.dataset.c===f;card.classList.toggle('hide',!ok);if(ok)shown.push(card);});
   if(hasG&&!reduce)gsap.fromTo(shown,{y:24,scale:.96},{y:0,scale:1,duration:.5,ease:'back.out(1.5)',stagger:.04,clearProps:'transform'});
+  /* الفلترة تغيّر ارتفاع القسم، فلازم نعيد حساب مواضع ScrollTrigger وإلا تنزاح زخارف الهاش */
+  if(hasG)requestAnimationFrame(()=>ScrollTrigger.refresh());
 }));
 
 /* ---------- COMPARE ---------- */
