@@ -79,6 +79,13 @@ tiles = [(short(ig['reach']), ig['reach'], 'حساب وصلنا له خلال آ
          (short(ig['views']), ig['views'], 'مشاهدة لمحتوى «رقم» خلال آخر 28 يوم'),
          (f"{ig['core_age_share']}%", None, f"من جمهورنا بين {ig['core_age']} سنة")]
 put('adsstats', ''.join(f'<div class="stat"><div class="n num">{e(t)}</div><div class="l">{e(l)}</div></div>' for t, _, l in tiles))
+# about stats: من البيانات نفسها، فتبقى صحيحة كل أسبوع
+items = nums['items']
+ncat = len({it['cat'] for it in items} & {'eco', 'sci', 'sport', 'gulf', 'game', 'lux'})
+about = [('var(--cyan)', str(len(items)), len(items), 'رقمًا في أرشيف «رقم» لين الحين'),
+         ('var(--yellow)', short(ig['reach']), None, 'حساب وصلنا له على إنستقرام خلال آخر 28 يوم'),
+         ('var(--lime)', str(ncat), ncat, 'تصنيفات من الاقتصاد إلى الألعاب')]
+put('aboutstats', '\n' + '\n'.join(f'      <div class="stat" style="background:{bg}"><div class="n num"' + (f' data-count="{c}"' if c is not None else '') + f'>{e(t)}</div><div class="l">{e(l)}</div></div>' for bg, t, c, l in about) + '\n    ')
 d = datetime.date.fromisoformat(ig['as_of'])
 put('asof', e(f'أرقام إنستقرام @raqam.ar، محدّثة في {d.day}/{d.month}/{d.year}.'))
 
