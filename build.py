@@ -42,8 +42,9 @@ for k, c in enumerate(cards):
         pre, n, suf = sp
         if '.' not in n:  # عدّاد للأعداد الصحيحة فقط
             attrs = f' data-count="{n}"' + (f' data-prefix="{e(pre)}"' if pre else '') + (f' data-suffix="{e(suf)}"' if suf else '')
+    cr = f'<span class="credit" title="{e(c["credit"])}">{e(c["credit"])}</span>' if c.get('credit') else ''
     out.append(f'''      <article class="bigcard {cls}">
-        <div class="bc-photo"><img src="{e(c['image'])}" alt="{e(c['tag'])}" loading="lazy"><span class="cat">{name}</span><span class="bc-ico"><svg aria-hidden="true"><use href="#{c['icon']}"/></svg></span><span class="corner tl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span></div>
+        <div class="bc-photo"><img src="{e(c['image'])}" alt="{e(c['tag'])}" loading="lazy"><span class="cat">{name}</span>{cr}<span class="bc-ico"><svg aria-hidden="true"><use href="#{c['icon']}"/></svg></span><span class="corner tl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span></div>
         <div class="bc-body"><div class="big num fit"{attrs}>{e(c['number'])}</div><div class="unit"><span>{e(c['unit'])}</span></div><p>{e(c['text'])}</p></div>
       </article>''')
 put('week', '\n' + '\n'.join(out) + '\n')
@@ -55,7 +56,7 @@ put('giant', e(giant + ' · ' + giant + ' ·'))
 st = []
 for k, s in enumerate(site['stories']):
     check(s, f'stories[{k}]')
-    st.append({'n': s['n'], 'cat': CAT[s['cat']][0], 'bg': STORY_BG.get(s['cat'], '#FFFFFF'), 'unit': s['unit'], 'label': s['label'], 'ico': s['ico'], 'img': s['img']})
+    st.append({'n': s['n'], 'cat': CAT[s['cat']][0], 'bg': STORY_BG.get(s['cat'], '#FFFFFF'), 'unit': s['unit'], 'label': s['label'], 'ico': s['ico'], 'img': s['img'], 'credit': s.get('credit', '')})
 put('stories', 'const STORIES=' + json.dumps(st, ensure_ascii=False) + ';', js=True)
 
 # ticker

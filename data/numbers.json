@@ -16,7 +16,8 @@
    "number": "4.78",
    "unit": "تريليون دولار",
    "text": "قيمة أبل، الأولى بين أغلى 10 شركات في العالم نهاية 2026 (مجموعهم قرابة 26.9 تريليون)",
-   "image": "img/apple-store.webp"
+   "image": "img/apple-store.webp",
+   "credit": "📷 Filip Rankovic Grobgaard / Pexels"
   },
   {
    "cat": "world",
@@ -48,7 +49,8 @@
    "number": "7",
    "unit": "مباريات",
    "text": "بريميرليج في يوم البوكسينج داي 2026، مقابل مباراة وحدة في 2025",
-   "image": "img/old-trafford.webp"
+   "image": "img/old-trafford.webp",
+   "credit": "📷 Mylo Kaye / Pexels"
   },
   {
    "cat": "eco",
