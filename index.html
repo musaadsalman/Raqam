@@ -393,8 +393,8 @@ button:disabled{opacity:.6;cursor:wait}
 .card.cut{display:none}
 .card .u{direction:rtl;text-align:right}
 .card h3{direction:rtl;text-align:right}
-.card h3 .kl{display:block;white-space:nowrap;text-align:justify;text-align-last:justify}
-.card h3 .kl:last-child{text-align-last:right}
+.card h3 .kl{display:block;white-space:nowrap;text-align:right}
+.card h3 .km{position:absolute;visibility:hidden;white-space:nowrap;pointer-events:none}
 @media (max-width:600px){
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .card{padding:14px 12px;gap:10px;border-radius:18px}
@@ -816,15 +816,15 @@ function kashidaSlots(w){const s=[];for(let i=0;i<w.length-1;i++){const c=w[i],n
   if(K_JOIN.has(c)&&K_AR.test(n)&&!(c==='ل'&&K_ALEF.includes(n)))s.push(i);}return s;}
 function kashida(el){
   if(!el)return;const raw=el.dataset.raw??(el.dataset.raw=el.textContent.trim());
-  const W=el.clientWidth-3;if(W<=0)return;
-  const cs=getComputedStyle(el);KCTX.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-  const m=s=>KCTX.measureText(s).width,tw=m('ـ'),sp=m(' '),words=raw.split(/\s+/),N=words.length;
-  const wd=words.map(m),sl=words.map(kashidaSlots).map(a=>a.slice(-2)),PER=3;
+  const W=el.clientWidth-2;if(W<=0)return;
+  el.textContent='';const mm=document.createElement('span');mm.className='km';el.appendChild(mm);
+  const cache=new Map(),m=s=>{if(cache.has(s))return cache.get(s);mm.textContent=s;const v=mm.offsetWidth;cache.set(s,v);return v;},tw=m('ـ'),sp=m(' '),words=raw.split(/\s+/),N=words.length;
+  const wd=words.map(m),sl=words.map(w=>w.length>=4?kashidaSlots(w).slice(-1):[]),PER=2;
   const cap=k=>sl[k].length*PER;
   /* تقسيم السطور بأقل فراغ متبقٍّ بعد الكشيدة (برمجة ديناميكية) */
   const best=new Array(N+1).fill(Infinity),prev=new Array(N+1).fill(-1);best[0]=0;
   for(let i=0;i<N;i++){if(best[i]===Infinity)continue;let w=0,c=0;
-    for(let j=i;j<N;j++){w+=wd[j]+(j>i?sp:0);c+=cap(j);if(w>W&&j>i)break;
+    for(let j=i;j<N;j++){w=m(words.slice(i,j+1).join(' '));c+=cap(j);if(w>W&&j>i)break;
       const last=j===N-1,gap=W-w,rest=Math.max(0,gap-c*tw);
       let cost=last?(j===i&&N>1?W*W*.25:0):rest*rest+(gap/tw)*0.5;
       if(best[i]+cost<best[j+1]){best[j+1]=best[i]+cost;prev[j+1]=i;}}}
